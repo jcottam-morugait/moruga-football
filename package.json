@@ -1,0 +1,27 @@
+{
+  "name": "moruga-football",
+  "version": "1.0.0",
+  "description": "Moruga IT daily operations checklist — Football",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve . -p 3000",
+    "dev": "npx live-server --port=3000 --open=index.html",
+    "lint": "echo \"No build step required — vanilla JS/HTML/CSS\""
+  },
+  "keywords": [
+    "msp",
+    "checklist",
+    "it-operations",
+    "moruga"
+  ],
+  "author": "Moruga IT",
+  "license": "UNLICENSED",
+  "private": true,
+  "devDependencies": {
+    "live-server": "^1.2.2",
+    "serve": "^14.0.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
