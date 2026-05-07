@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Football — Moruga IT Checklist</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏈</text></svg>">
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+
+<!-- ── HEADER ─────────────────────────────────────────────────────────────── -->
+<div class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <span class="football-icon">&#127944;</span>
+      <div>
+        <div class="logo-text">Football</div>
+        <div class="logo-sub">Moruga IT Checklist</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="date-badge" id="dateBadge"></div>
+      <span class="progress-pct" id="globalPct">0%</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── MAIN GRID ──────────────────────────────────────────────────────────── -->
+<div class="main">
+
+  <!-- TECH BAR -->
+  <div class="shift-bar">
+    <span class="shift-label">Primary Tech</span>
+    <input class="shift-input" id="techName" placeholder="Primary technician...">
+    <span class="shift-label" style="color:var(--text-dim)">Secondary Tech</span>
+    <input class="shift-input" id="techNameSecondary" placeholder="Secondary technician...">
+    <button class="handoff-btn" onclick="openHandoff()">&#127944; Pass the Football</button>
+  </div>
+
+  <!-- TAB BAR — ROW 1 -->
+  <div class="tab-bar">
+    <button class="tab-btn active-daily" id="tab-daily" onclick="switchTab('daily')">
+      &#9728;&#65039; Daily <span class="tab-pct tpd" id="tabpct-daily">0%</span>
+    </button>
+    <div class="tab-divider"></div>
+    <button class="tab-btn" id="tab-weekly" onclick="switchTab('weekly')">
+      &#128197; Weekly <span class="tab-pct tpw" id="tabpct-weekly">0%</span>
+    </button>
+    <div class="tab-divider"></div>
+    <button class="tab-btn" id="tab-monthly" onclick="switchTab('monthly')">
+      &#128336; Monthly <span class="tab-pct tpm" id="tabpct-monthly">0%</span>
+    </button>
+  </div>
+
+  <!-- TAB BAR — ROW 2 -->
+  <div class="tab-bar" style="margin-top:-12px;">
+    <button class="tab-btn" id="tab-quarterly" onclick="switchTab('quarterly')">
+      &#128200; Quarterly <span class="tab-pct tpq" id="tabpct-quarterly">0%</span>
+    </button>
+    <div class="tab-divider"></div>
+    <button class="tab-btn" id="tab-semiannual" onclick="switchTab('semiannual')">
+      &#128336;&#128336; Semi-Annual <span class="tab-pct tpsa" id="tabpct-semiannual">0%</span>
+    </button>
+    <div class="tab-divider"></div>
+    <button class="tab-btn" id="tab-annual" onclick="switchTab('annual')">
+      &#127775; Annual <span class="tab-pct tpa" id="tabpct-annual">0%</span>
+    </button>
+  </div>
+
+  <div style="display:contents;">
+
+    <!-- ── DAILY PANEL ──────────────────────────────────────────────────── -->
+    <div class="tab-panel active" id="panel-daily">
+      <div class="checklist-col" id="col-daily"></div>
+      <div class="add-section-wrap" style="margin-top:16px;">
+        <button class="add-section-btn" onclick="toggleNSF('daily')">+ Add Section to Daily</button>
+        <div class="new-section-form" id="nsf-daily">
+          <div class="nsf-title">+ New Daily Section</div>
+          <div class="nsf-row">
+            <span class="nsf-label">Icon</span>
+            <input class="nsf-input" id="nsfIcon-daily" placeholder="emoji" style="max-width:70px;">
+            <input class="nsf-input" id="nsfName-daily" placeholder="Section name...">
+          </div>
+          <div class="nsf-row">
+            <span class="nsf-label">First item</span>
+            <input class="nsf-input" id="nsfItem-daily" placeholder="Optional first check item...">
+          </div>
+          <div class="nsf-actions">
+            <button class="nsf-create" onclick="createSection('daily')">Create Section</button>
+            <button class="nsf-cancel" onclick="toggleNSF('daily')">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── WEEKLY PANEL ─────────────────────────────────────────────────── -->
+    <div class="tab-panel" id="panel-weekly">
+      <div class="checklist-col" id="col-weekly"></div>
+      <div class="add-section-wrap" style="margin-top:16px;">
+        <button class="add-section-btn" onclick="toggleNSF('weekly')">+ Add Section to Weekly</button>
+        <div class="new-section-form" id="nsf-weekly">
+          <div class="nsf-title">+ New Weekly Section</div>
+          <div class="nsf-row">
+            <span class="nsf-label">Icon</span>
+            <input class="nsf-input" id="nsfIcon-weekly" placeholder="emoji" style="max-width:70px;">
+            <input class="nsf-input" id="nsfName-weekly" placeholder="Section name...">
+          </div>
+          <div class="nsf-row">
+            <span class="nsf-label">First item</span>
+            <input class="nsf-input" id="nsfItem-weekly" placeholder="Optional first check item...">
+          </div>
+          <div class="nsf-actions">
+            <button class="nsf-create" onclick="createSection('weekly')">Create Section</button>
+            <button class="nsf-cancel" onclick="toggleNSF('weekly')">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── MONTHLY PANEL ─────────────────────────────────────────────────── -->
+    <div class="tab-panel" id="panel-monthly">
+      <div class="checklist-col" id="col-monthly"></div>
+      <div class="add-section-wrap" style="margin-top:16px;">
+        <button class="add-section-btn" onclick="toggleNSF('monthly')">+ Add Section to Monthly</button>
+        <div class="new-section-form" id="nsf-monthly">
+          <div class="nsf-title">+ New Monthly Section</div>
+          <div class="nsf-row">
+            <span class="nsf-label">Icon</span>
+            <input class="nsf-input" id="nsfIcon-monthly" placeholder="emoji" style="max-width:70px;">
+            <input class="nsf-input" id="nsfName-monthly" placeholder="Section name...">
+          </div>
+          <div class="nsf-row">
+            <span class="nsf-label">First item</span>
+            <input class="nsf-input" id="nsfItem-monthly" placeholder="Optional first check item...">
+          </div>
+          <div class="nsf-actions">
+            <button class="nsf-create" onclick="createSection('monthly')">Create Section</button>
+            <button class="nsf-cancel" onclick="toggleNSF('monthly')">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── QUARTERLY PANEL ───────────────────────────────────────────────── -->
+    <div class="tab-panel" id="panel-quarterly">
+      <div class="checklist-col" id="col-quarterly"></div>
+      <div class="add-section-wrap" style="margin-top:16px;">
+        <button class="add-section-btn" onclick="toggleNSF('quarterly')">+ Add Section to Quarterly</button>
+        <div class="new-section-form" id="nsf-quarterly">
+          <div class="nsf-title">+ New Quarterly Section</div>
+          <div class="nsf-row">
+            <span class="nsf-label">Icon</span>
+            <input class="nsf-input" id="nsfIcon-quarterly" placeholder="emoji" style="max-width:70px;">
+            <input class="nsf-input" id="nsfName-quarterly" placeholder="Section name...">
+          </div>
+          <div class="nsf-row">
+            <span class="nsf-label">First item</span>
+            <input class="nsf-input" id="nsfItem-quarterly" placeholder="Optional first check item...">
+          </div>
+          <div class="nsf-actions">
+            <button class="nsf-create" onclick="createSection('quarterly')">Create Section</button>
+            <button class="nsf-cancel" onclick="toggleNSF('quarterly')">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SEMI-ANNUAL PANEL ─────────────────────────────────────────────── -->
+    <div class="tab-panel" id="panel-semiannual">
+      <div class="checklist-col" id="col-semiannual"></div>
+      <div class="add-section-wrap" style="margin-top:16px;">
+        <button class="add-section-btn" onclick="toggleNSF('semiannual')">+ Add Section to Semi-Annual</button>
+        <div class="new-section-form" id="nsf-semiannual">
+          <div class="nsf-title">+ New Semi-Annual Section</div>
+          <div class="nsf-row">
+            <span class="nsf-label">Icon</span>
+            <input class="nsf-input" id="nsfIcon-semiannual" placeholder="emoji" style="max-width:70px;">
+            <input class="nsf-input" id="nsfName-semiannual" placeholder="Section name...">
+          </div>
+          <div class="nsf-row">
+            <span class="nsf-label">First item</span>
+            <input class="nsf-input" id="nsfItem-semiannual" placeholder="Optional first check item...">
+          </div>
+          <div class="nsf-actions">
+            <button class="nsf-create" onclick="createSection('semiannual')">Create Section</button>
+            <button class="nsf-cancel" onclick="toggleNSF('semiannual')">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ANNUAL PANEL ──────────────────────────────────────────────────── -->
+    <div class="tab-panel" id="panel-annual">
+      <div class="checklist-col" id="col-annual"></div>
+      <div class="add-section-wrap" style="margin-top:16px;">
+        <button class="add-section-btn" onclick="toggleNSF('annual')">+ Add Section to Annual</button>
+        <div class="new-section-form" id="nsf-annual">
+          <div class="nsf-title">+ New Annual Section</div>
+          <div class="nsf-row">
+            <span class="nsf-label">Icon</span>
+            <input class="nsf-input" id="nsfIcon-annual" placeholder="emoji" style="max-width:70px;">
+            <input class="nsf-input" id="nsfName-annual" placeholder="Section name...">
+          </div>
+          <div class="nsf-row">
+            <span class="nsf-label">First item</span>
+            <input class="nsf-input" id="nsfItem-annual" placeholder="Optional first check item...">
+          </div>
+          <div class="nsf-actions">
+            <button class="nsf-create" onclick="createSection('annual')">Create Section</button>
+            <button class="nsf-cancel" onclick="toggleNSF('annual')">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sidebar">
+
+      <!-- Progress -->
+      <div class="side-card">
+        <div class="side-card-head">&#128202; Progress</div>
+        <div class="side-card-body">
+          <div class="tab-summary-row"><span class="tsr-label" style="color:var(--td)">&#9728;&#65039; Daily</span><span class="tsr-val" id="sum-daily" style="color:var(--td)">0/0</span></div>
+          <div class="tab-summary-row"><span class="tsr-label" style="color:var(--tw)">&#128197; Weekly</span><span class="tsr-val" id="sum-weekly" style="color:var(--tw)">0/0</span></div>
+          <div class="tab-summary-row"><span class="tsr-label" style="color:var(--tm)">&#128336; Monthly</span><span class="tsr-val" id="sum-monthly" style="color:var(--tm)">0/0</span></div>
+          <div class="tab-summary-row"><span class="tsr-label" style="color:var(--tq)">&#128200; Quarterly</span><span class="tsr-val" id="sum-quarterly" style="color:var(--tq)">0/0</span></div>
+          <div class="tab-summary-row"><span class="tsr-label" style="color:var(--tsa)">&#128336;&#128336; Semi-Annual</span><span class="tsr-val" id="sum-semiannual" style="color:var(--tsa)">0/0</span></div>
+          <div class="tab-summary-row"><span class="tsr-label" style="color:var(--ta)">&#127775; Annual</span><span class="tsr-val" id="sum-annual" style="color:var(--ta)">0/0</span></div>
+          <div class="stat-grid">
+            <div class="stat-box"><div class="stat-num" id="statTotal" style="color:var(--accent)">0</div><div class="stat-lbl">Total</div></div>
+            <div class="stat-box"><div class="stat-num" id="statDone" style="color:var(--green)">0</div><div class="stat-lbl">Done</div></div>
+            <div class="stat-box"><div class="stat-num" id="statRemain" style="color:var(--yellow)">0</div><div class="stat-lbl">Left</div></div>
+            <div class="stat-box"><div class="stat-num" id="statCrit" style="color:var(--red)">0</div><div class="stat-lbl">Crit Left</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Technician Notes -->
+      <div class="side-card">
+        <div class="side-card-head">&#128221; Technician Notes</div>
+        <div class="side-card-body" style="padding-bottom:10px;">
+          <div id="techNotesList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px;max-height:260px;overflow-y:auto;padding-right:2px;"></div>
+          <textarea class="notes-area" id="newNoteInput" placeholder="Add a note... (Ctrl+Enter to save)" style="min-height:60px;resize:none;"></textarea>
+          <button class="action-btn btn-teal" style="margin-top:6px;" onclick="addTechNote()">+ Add Note</button>
+        </div>
+      </div>
+
+      <!-- Incident Log -->
+      <div class="side-card">
+        <div class="side-card-head">&#9888;&#65039; Incident Log</div>
+        <div class="side-card-body">
+          <div id="incidentList"></div>
+          <button class="action-btn btn-orange" onclick="addIncident()">+ Log Incident</button>
+        </div>
+      </div>
+
+      <!-- Export -->
+      <div class="side-card">
+        <div class="side-card-head">&#128229; Export</div>
+        <div class="side-card-body">
+          <button class="action-btn btn-teal" onclick="exportChecklistCSV()">&#128202; Checklist Status — CSV</button>
+          <button class="action-btn btn-teal" onclick="exportHistoryCSV()">&#128218; Full History — CSV</button>
+          <button class="action-btn btn-teal" onclick="exportPDF()">&#128196; Print / Save as PDF</button>
+        </div>
+      </div>
+
+      <!-- Full History -->
+      <div class="side-card">
+        <div class="side-card-head">&#128218; Full History</div>
+        <div class="side-card-body">
+          <button class="action-btn btn-teal" onclick="openFullHistory()">&#128218; View All Task History</button>
+        </div>
+      </div>
+
+      <!-- Reset -->
+      <div class="side-card">
+        <div class="side-card-head">&#128260; Reset Checks</div>
+        <div class="side-card-body">
+          <button class="action-btn btn-orange" onclick="confirmReset('daily')">Reset Daily Checks</button>
+          <button class="action-btn btn-purple" onclick="confirmReset('weekly')">Reset Weekly Checks</button>
+          <button class="action-btn btn-amber" onclick="confirmReset('monthly')">Reset Monthly Checks</button>
+          <button class="action-btn btn-green" onclick="confirmReset('quarterly')">Reset Quarterly Checks</button>
+          <button class="action-btn btn-teal" onclick="confirmReset('semiannual')">Reset Semi-Annual Checks</button>
+          <button class="action-btn btn-star" onclick="confirmReset('annual')">Reset Annual Checks</button>
+        </div>
+      </div>
+
+    </div><!-- end sidebar -->
+  </div><!-- end contents -->
+</div><!-- end main -->
+
+<!-- ── MODALS ─────────────────────────────────────────────────────────────── -->
+
+<!-- Handoff -->
+<div class="modal-overlay" id="handoffModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('handoffModal')">&#10005;</button>
+    <h2>&#127944; Handoff Report</h2>
+    <div class="modal-label">Copy and paste into ticket, Teams, or email</div>
+    <div class="modal-content" id="handoffContent"></div>
+    <button class="copy-btn" onclick="copyHandoff()">&#128203; Copy Handoff Report</button>
+  </div>
+</div>
+
+<!-- Log Entry -->
+<div class="modal-overlay" id="logModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('logModal')">&#10005;</button>
+    <h2 id="logModalTitle">Log Entry</h2>
+    <div class="log-form" id="logForm">
+      <div class="lf-row">
+        <label>Task</label>
+        <div id="logTaskLabel" style="font-size:14px;color:var(--text);padding:6px 0;line-height:1.4;"></div>
+      </div>
+      <div class="lf-row">
+        <label>Status</label>
+        <select id="logStatus">
+          <option value="completed">&#10003; Completed</option>
+          <option value="skipped">&#10005; Not Completed / Skipped</option>
+          <option value="noted">&#9998; Note Only</option>
+        </select>
+      </div>
+      <div class="lf-row" id="logReasonRow" style="display:none;">
+        <label>Reason Not Completed *</label>
+        <textarea id="logReason" placeholder="Explain why this task was not completed..."></textarea>
+      </div>
+      <div class="lf-row">
+        <label>Note (optional)</label>
+        <textarea id="logNote" placeholder="Any additional observations, findings, or context..."></textarea>
+      </div>
+      <div class="lf-row">
+        <label>Tech Name</label>
+        <input type="text" id="logTech" placeholder="Your name...">
+      </div>
+      <div class="lf-actions">
+        <button class="lf-save" onclick="saveLogEntry()">Save Log Entry</button>
+        <button class="lf-cancel" onclick="closeModal('logModal')">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- History -->
+<div class="modal-overlay" id="historyModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('historyModal')">&#10005;</button>
+    <h2 id="historyModalTitle">Task History</h2>
+    <div id="historyModalTask" style="font-size:13px;color:var(--text-mid);margin-bottom:16px;line-height:1.4;"></div>
+    <div class="hist-entries" id="historyEntries"></div>
+  </div>
+</div>
+
+<!-- Full History -->
+<div class="modal-overlay" id="fullHistoryModal">
+  <div class="modal wide">
+    <button class="modal-close" onclick="closeModal('fullHistoryModal')">&#10005;</button>
+    <h2>&#128218; Full Task History</h2>
+    <div class="fh-filter-bar">
+      <button class="fh-filter active" data-fh="all" onclick="filterFullHistory('all',this)">All</button>
+      <button class="fh-filter" data-fh="completed" onclick="filterFullHistory('completed',this)">&#10003; Completed</button>
+      <button class="fh-filter" data-fh="skipped" onclick="filterFullHistory('skipped',this)">&#10005; Not Completed</button>
+      <button class="fh-filter" data-fh="noted" onclick="filterFullHistory('noted',this)">&#9998; Notes</button>
+      <button class="fh-filter" data-fh="daily" onclick="filterFullHistory('daily',this)">Daily</button>
+      <button class="fh-filter" data-fh="weekly" onclick="filterFullHistory('weekly',this)">Weekly</button>
+      <button class="fh-filter" data-fh="monthly" onclick="filterFullHistory('monthly',this)">Monthly</button>
+      <button class="fh-filter" data-fh="quarterly" onclick="filterFullHistory('quarterly',this)">Quarterly</button>
+      <button class="fh-filter" data-fh="semiannual" onclick="filterFullHistory('semiannual',this)">Semi-Annual</button>
+      <button class="fh-filter" data-fh="annual" onclick="filterFullHistory('annual',this)">Annual</button>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="fh-table" id="fullHistoryTable">
+        <thead><tr>
+          <th>Date / Time</th><th>Tech</th><th>Status</th><th>Tab</th><th>Section</th><th>Task</th><th>Reason / Note</th>
+        </tr></thead>
+        <tbody id="fullHistoryBody"></tbody>
+      </table>
+    </div>
+    <button class="copy-btn" style="margin-top:14px;" onclick="exportHistoryCSV()">&#128229; Export as CSV</button>
+  </div>
+</div>
+
+<script src="src/app.js"></script>
+</body>
+</html>
